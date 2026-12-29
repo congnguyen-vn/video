@@ -2551,5 +2551,45 @@
       "vé máy bay",
       "phú dũng"
     ]
+  },
+  "pd_xe_du_lich_4_cho": {
+    "mo_ta": "Xe du lịch 4 chỗ đón khách",
+    "tu_khoa": [
+      "xe 4 chỗ",
+      "xe du lịch",
+      "đưa đón",
+      "thuê xe",
+      "phú dũng"
+    ]
+  },
+  "pd_xe_gia_dinh_7_cho": {
+    "mo_ta": "Xe gia đình 7 chỗ đi chơi",
+    "tu_khoa": [
+      "xe 7 chỗ",
+      "gia đình",
+      "du lịch",
+      "thuê xe",
+      "phú dũng"
+    ]
+  },
+  "pd_xe_du_lich_16_cho": {
+    "mo_ta": "Xe du lịch 16 chỗ chở nhóm",
+    "tu_khoa": [
+      "xe 16 chỗ",
+      "xe khách",
+      "nhóm bạn",
+      "thuê xe",
+      "phú dũng"
+    ]
+  },
+  "pd_xe_du_lich_29_cho": {
+    "mo_ta": "Xe du lịch 29 chỗ đường dài",
+    "tu_khoa": [
+      "xe 29 chỗ",
+      "đoàn khách",
+      "hành trình",
+      "thuê xe",
+      "phú dũng"
+    ]
   }
 }
