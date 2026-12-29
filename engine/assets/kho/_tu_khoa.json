@@ -2452,5 +2452,44 @@
       "truyền thông",
       "phú dũng"
     ]
+  },
+  "pd_ekip_truyen_thong_hien_truong": {
+    "mo_ta": "Ê-kíp truyền thông tác nghiệp",
+    "tu_khoa": [
+      "ekip",
+      "hiện trường",
+      "sản xuất nội dung",
+      "truyền thông",
+      "phú dũng"
+    ]
+  },
+  "pd_chup_anh_can_canh": {
+    "mo_ta": "Chụp ảnh chi tiết chuyến đi",
+    "tu_khoa": [
+      "ảnh du lịch",
+      "máy ảnh",
+      "khoảnh khắc",
+      "truyền thông",
+      "phú dũng"
+    ]
+  },
+  "pd_dat_ve_may_bay_noi_dia": {
+    "mo_ta": "Đặt vé máy bay nội địa",
+    "tu_khoa": [
+      "vé nội địa",
+      "máy bay",
+      "đặt vé",
+      "phú dũng"
+    ]
+  },
+  "pd_dat_ve_may_bay_quoc_te": {
+    "mo_ta": "Đặt vé máy bay quốc tế",
+    "tu_khoa": [
+      "vé quốc tế",
+      "chuyến bay",
+      "du lịch",
+      "vé máy bay",
+      "phú dũng"
+    ]
   }
 }
