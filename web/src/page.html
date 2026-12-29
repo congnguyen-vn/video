@@ -110,7 +110,7 @@
 
 <div id="app" class="hide">
 <header>
-  <b>HD Vẽ Tay</b>
+  <b>Du Lịch Phú Dũng</b>
   <nav>
     <button data-tab="lam" class="on">Làm video</button>
     <button data-tab="ds">Đã làm</button>
@@ -141,7 +141,7 @@
         <label>Trường</label>
         <div class="row">
           <select id="school" onchange="pickSchool()" style="flex:1"></select>
-          <input type="text" id="schoolNew" placeholder="Tên trường, ví dụ: Sùng Hữu" oninput="tenChuDe()" style="flex:1" class="hide">
+          <input type="text" id="schoolNew" placeholder="Tên dịch vụ / gói, ví dụ: Thuê xe 29 chỗ" oninput="tenChuDe()" style="flex:1" class="hide">
         </div>
         <label>Danh mục dịch vụ</label>
         <select id="he" onchange="tenChuDe()"></select>
@@ -153,8 +153,8 @@
           <div class="row" style="align-items:center">
             <select id="photoKind">
               <option value="anh_cong_truong">Cổng trường</option><option value="anh_khuon_vien">Khuôn viên</option>
-              <option value="anh_toa_nha">Tòa nhà</option><option value="anh_ky_tuc_xa">Ký túc xá</option>
-              <option value="anh_lop_hoc">Lớp học</option><option value="anh_hoat_dong_sinh_vien">Hoạt động sinh viên</option>
+              <option value="anh_toa_nha">Tòa nhà</option><option value="anh_ky_tuc_xa">Lưu trú / Khách sạn</option>
+              <option value="anh_lop_hoc">Hội nghị / Sự kiện</option><option value="anh_hoat_dong_sinh_vien">Hoạt động đoàn / Teambuilding</option>
               <option value="anh_logo_truong">Logo trường</option>
             </select>
             <input type="file" id="photoFile" accept="image/*">
@@ -942,7 +942,7 @@ function makePosts(scriptText) {
   const d = parse(scriptText || '');
   const bl = d.blocks.filter(b => !b.cta);
   const cta = d.blocks.find(b => b.cta);
-  const title = d.title || (bl[0] ? bl[0].big : 'Video du học');
+  const title = d.title || (bl[0] ? bl[0].big : 'Video Du Lịch Phú Dũng');
   const contact = (localStorage.getItem('hdvt_contact') || 'Hotline/Zalo: 097.789.6755 · 0914.479.692').trim();
   const tags = hashtags(scriptText);
   const hook = bl[0] ? bl[0].say : title;

@@ -51,7 +51,7 @@ canvas#c{width:auto;background:#17130f}#anhs{display:grid;grid-template-columns:
 <nav id=buoc aria-label="Các bước"><button data-b=1><b>1</b>Câu lệnh</button><button data-b=2><b>2</b>Kịch bản</button><button data-b=3><b>3</b>Xem thử</button><button data-b=4><b>4</b>Phim</button></nav></header>
 <main><div class=cot>
 <section data-b=1><h2>Bạn muốn làm phim gì?</h2><p>Cảnh và nhân vật đều do máy vẽ, bạn chỉ cần kịch bản.</p>
-<div class=loai id=loai role=group aria-label="Kiểu phim"><button data-k=ke aria-pressed=true>Một người kể<small>Chuyện du học, chuyện đời. Một giọng kể, hình diễn theo từng câu.</small></button><button data-k=duhoc aria-pressed=false>Chuyện du học, nhiều vai<small>Nhân vật tự nói với nhau, mỗi người một giọng, miệng cử động theo tiếng.</small></button><button data-k=cotich aria-pressed=false>Truyện cổ tích<small>Có lời dẫn và nhân vật nói: Bụt, vua, công chúa, Tấm Cám…</small></button></div>
+<div class=loai id=loai role=group aria-label="Kiểu phim"><button data-k=ke aria-pressed=true>Một người kể<small>Chuyện nghề, du lịch, sự kiện. Một giọng kể, hình diễn theo từng câu.</small></button><button data-k=duhoc aria-pressed=false>Nhiều vai đối thoại<small>Nhân vật tự nói với nhau, mỗi người một giọng, miệng cử động theo tiếng.</small></button><button data-k=cotich aria-pressed=false>Truyện cổ tích<small>Có lời dẫn và nhân vật nói: Bụt, vua, công chúa, Tấm Cám…</small></button></div>
 <label>Bạn muốn kể chuyện gì? (có thể để trống)<textarea id=ytuong rows=3></textarea></label>
 <label>Phim dài<select id=dai><option value=1>Khoảng 1 phút</option><option value=1.5>Khoảng 1 phút rưỡi</option><option value=2>Khoảng 2 phút</option><option value=3>Khoảng 3 phút</option><option value=5>Khoảng 5 phút</option></select></label>
 <div class=ds><button id=l2 class=chinh>Chép câu lệnh viết phim<small>Dán vào ChatGPT hoặc Gemini, nó viết luôn kịch bản đúng dạng.</small></button><button id=l3>Chép lệnh gợi ý 10 chuyện<small>Chưa biết kể gì thì dùng nút này, rồi nhắn số chuyện bạn thích.</small></button><button id=l5>Chép lệnh sửa cho hay hơn<small>Dán ngay sau khi nó viết xong, nếu thấy còn nhạt.</small></button></div>
@@ -111,10 +111,10 @@ CỬ CHỈ: ${cuDs()}.
 ${k==='ke'?`ĐỒ VẬT: ${DO_VAT.ten.join(', ')}.\n`:''}ĐỒ CẦM TAY: trong ngoặc viết "cầm" và tên đồ, ví dụ (cười, cầm bó hoa), (đọc sách), (kéo vali), (đeo kính). Có sẵn: ${doDs()}. Cần món khác thì cứ viết tên, tối đa ba món mới, phần mềm sẽ tự vẽ.\nNét mặt và cử chỉ chỉ dùng trong danh sách, đừng bịa tên mới.`}
 const doDs=()=>Object.values(VAT).filter(v=>!v.tu&&v.cam!=='dat').map(v=>v.ten).join(', ')
 const HOC=`CHUYỆN PHẢI NHƯ THẾ NÀO
-- Chuyện mà ai từng đi du học nghe xong cũng nói "đúng rồi, tao cũng bị". Một tình huống thật, rắc rối dần lên hai ba nấc, gần cuối có một bất ngờ vừa phải đã gài sẵn từ đầu.
+- Chuyện thực tế đi xe, đặt tour, làm sự kiện hay teambuilding mà ai nghe xong cũng thấy rất đúng. Một tình huống thật, rắc rối dần lên hai ba nấc, gần cuối có một bất ngờ vừa phải đã gài sẵn từ đầu.
 - Buồn cười hoặc ấm lòng đều được, không sướt mướt, không dàn dựng, không giảng đạo lý.
 - Người này đáp người kia như ngoài đời, giọng miền Bắc, ngắn, tỉnh.
-- Không bịa luật, học phí, mức lương, tên trường. Không quảng cáo, không hứa thu nhập, không mời đi du học. Không chê ngoại hình, vùng miền hay dân tộc nào.`
+- Không bịa giá cước, ưu đãi hay quy định hãng bay. Không hứa suông kiểu rẻ nhất thị trường. Không chê ngoại hình, vùng miền hay dân tộc nào.`
 const CT=`CHUYỆN PHẢI NHƯ THẾ NÀO
 - Truyện dân gian Việt Nam hoặc truyện mới viết theo lối cổ tích. Nếu là truyện dân gian thì tự kể lại bằng lời của bạn, không chép sách.
 - Trẻ em nghe hiểu ngay, câu ngắn, có hình ảnh, giọng miền Bắc. Có thử thách, có phép màu, người tốt phải tự mình làm điều đúng.

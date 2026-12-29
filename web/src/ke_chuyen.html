@@ -370,7 +370,7 @@ Còn dùng được: Bà, Ông, Em gái, Ông chủ, Cô giáo. Người khác t
 
 SỰ THẬT
 - Tiền, luật, visa, mức lương, mức phạt: phải tra trên mạng, ưu tiên trang chính phủ Đài Loan, ghi vào dòng NGUỒN: sau KẾT và đưa đường dẫn bên ngoài khối kịch bản. Không tra được thì bỏ con số, không đoán. Số chỉ để ví dụ thì nói rõ là ví dụ.
-- Không hứa thu nhập, không tô hồng du học, không nêu tên trung tâm hay người thật.
+- Không bịa giá, không hứa suông, không nêu xấu tên đơn vị khác hay người thật.
 - Lời đọc thì viết số bằng chữ (hai mươi giờ). Trong BẢNG thì viết bằng số.
 
 ${nhieu ? 'SAU KẾT, mỗi phim chỉ thêm một dòng, không viết bài đăng:\nCHỮ BÌA: 2 đến 4 chữ | 2 đến 4 chữ' : 'SAU KẾT, viết thêm các mục này để đăng bài:\n' + MUC_BAI}
@@ -389,7 +389,7 @@ function lenhPhim(k) { const y = $('y').value.trim(), cd = CHU_DE.find(x => x[0]
     : k === 10 ? `VIỆC CẦN LÀM: đưa 10 ý chuyện để tôi chọn, CHƯA viết kịch bản.\n${y ? 'Ý chung: ' + y + '\n' : ''}${theo || goi}\nMỗi ý 2 dòng: dòng một là số thứ tự và tên phim; dòng hai là chuyện gì xảy ra, điều bất ngờ ở cuối là gì. Đánh dấu 3 ý bạn thấy dễ lên xu hướng nhất và nói vì sao trong vài chữ.\nKhi tôi nhắn một số, viết ngay kịch bản của ý đó theo mọi quy định dưới đây.${ne}`
     : `VIỆC CẦN LÀM: viết 1 phim hoàn chỉnh.\n${y ? 'Chuyện tôi muốn kể: ' + y + '\nGiữ đúng các chi tiết trên. Thiếu thì tự thêm chi tiết đời thường hợp lý, không hỏi lại.' + (theo ? '\n' + theo : '') : `Tự nghĩ chuyện, đừng hỏi lại tôi. ${theo || goi} Nghĩ thầm 5 ý, chọn ý lạ nhất mà người đi xa nhà vẫn thấy mình trong đó, rồi viết.`}${ne}`;
   const tra = nhieu ? 'CÁCH TRẢ LỜI: cả 7 kịch bản trong MỘT khối code, giữa hai bài là một dòng ghi số bài kế tiếp, ví dụ: ===== 2 =====. Nếu không đủ chỗ thì viết trọn vẹn được bao nhiêu bài thì viết, dừng ở cuối một bài, ghi ngoài khối "Còn N bài, anh nhắn tiếp". Tôi nhắn "tiếp" thì viết tiếp trong khối code mới, mở đầu bằng dòng ===== số bài.' : 'CÁCH TRẢ LỜI: kịch bản và bài đăng nằm chung trong MỘT khối code để tôi chép một lần.';
-  return `Bạn là biên kịch kiêm đạo diễn phim ngắn người que cho kênh TikTok${kn ? ` "${kn}"` : ''}: chuyện người Việt đi du học, đi làm ở Đài Loan. Tôi dán kịch bản của bạn vào phần mềm, máy tự vẽ, tự đọc và dựng thành phim, nên phải viết đúng mẫu từng chữ.\n\n${viec}\n\n${luatPhim(nhieu)}\n\n${tra} Trong kịch bản không dùng gạch đầu dòng, không đánh số cảnh, không in đậm, trừ một cặp dấu sao tô từ đắt trong câu KỂ.${k === 1 ? '\n\nBây giờ chỉ trả lời đúng một câu: "Sẵn sàng. Anh nhắn viết, gợi ý, hoặc một chủ đề." rồi chờ tôi.' : ''}`; }
+  return `Bạn là biên kịch kiêm đạo diễn phim ngắn người que cho kênh TikTok${kn ? ` "${kn}"` : ''}: chuyện thực tế cho thuê xe 4–45 chỗ, tour du lịch, teambuilding, tổ chức sự kiện, truyền thông và bán vé máy bay. Tôi dán kịch bản của bạn vào phần mềm, máy tự vẽ, tự đọc và dựng thành phim, nên phải viết đúng mẫu từng chữ.\n\n${viec}\n\n${luatPhim(nhieu)}\n\n${tra} Trong kịch bản không dùng gạch đầu dòng, không đánh số cảnh, không in đậm, trừ một cặp dấu sao tô từ đắt trong câu KỂ.${k === 1 ? '\n\nBây giờ chỉ trả lời đúng một câu: "Sẵn sàng. Anh nhắn viết, gợi ý, hoặc một chủ đề." rồi chờ tôi.' : ''}`; }
 const xongLenh = (s, nhieu) => { const m = laHan() && MAU_HAN || MAU_PHIM; return (laHan() ? sangHan(s) : s).replace('@@NOI@@', () => noiPhim()).replace('@@MAU@@', () => nhieu ? m.replace(/\nBÀI FACEBOOK:[\s\S]*$/, '') : m); };
 function chepSoat(n) { if (!phim) return; const kb = $('kb').value, sai = []; KC.khop(phim).forEach((c, i) => c.ds.forEach(d => { if (d.dien === 'đứng yên') sai.push(`Cảnh ${i + 1} (${c.noi}), câu "${d.loi}": chưa ai làm gì.`); })); KC.loiCua(phim.kb).forEach(l => { if (l.loai !== 'ket' && l.loi.split(/\s+/).length > 18) sai.push(`Câu quá dài, nên tách: "${l.loi}"`); }); const bao = [...new Set(phim.kb.bao)];
   chepChu(`Bạn là biên kịch phim ngắn người que. Dưới đây là một kịch bản đã viết. Hãy sửa cho hay hơn và cho hình khớp với lời, giữ nguyên câu chuyện, nhân vật và độ dài.\n\nMÁY BÁO CÁC CHỖ CẦN SỬA:\n${[...bao, ...sai].map(x => '- ' + x).join('\n') || '- Máy không báo lỗi. Hãy tự đọc lại: câu nào nhạt, câu nào hình chưa đúng lời thì sửa.'}\n\nKỊCH BẢN HIỆN TẠI:\n${kb}\n\n===== QUY ĐỊNH =====\n${xongLenh(luatPhim(0))}\n\nCÁCH TRẢ LỜI: đưa lại TOÀN BỘ kịch bản đã sửa cùng bài đăng trong MỘT khối code. Ngoài khối code, ghi tối đa 4 dòng cho biết đã sửa gì.`, n); }
@@ -400,7 +400,7 @@ ${lau ? `CÁCH LÀM VIỆC TRONG CUỘC TRÒ CHUYỆN NÀY:
 - Mỗi lần tôi nhắn một chủ đề, bạn viết ngay một kịch bản hoàn chỉnh theo đúng các quy định dưới đây. Không bàn lan man.
 - Nếu thiếu chi tiết thật, vẫn viết bằng tình huống đời thường hợp lý, rồi SAU khối kịch bản hỏi tôi tối đa 2 câu để làm hay hơn.
 - Khi tôi góp ý, trả lại TOÀN BỘ kịch bản đã sửa trong một khối chữ, không chỉ đưa đoạn sửa.` : `Ý CÂU CHUYỆN:
-${$('y').value.trim() || (yt ? (cho ? '(hãy đề xuất một chuyện làng hợp loạt phim rồi viết luôn)' : '(hãy tự nghĩ 3 ý chuyện khác nhau, mỗi ý một nguyên nhân nợ khác nhau trong số: cờ bạc, cá độ, làm ăn thua lỗ, tin nhầm người, vay lãi ngoài; chọn ý có diễn biến tâm lý thật nhất rồi viết luôn; ghi 2 ý còn lại ở cuối để tôi dùng tập sau)') : CHE === 'sankhau' || CHE === 'doi' ? '(hãy tự chọn một chủ đề người trẻ đi du học, đi làm hay gặp, rồi viết luôn)' : '(hãy hỏi tôi 3 câu để lấy chuyện thật trước khi viết)')}`}
+${$('y').value.trim() || (yt ? (cho ? '(hãy đề xuất một chuyện làng hợp loạt phim rồi viết luôn)' : '(hãy tự nghĩ 3 ý chuyện khác nhau, mỗi ý một nguyên nhân nợ khác nhau trong số: cờ bạc, cá độ, làm ăn thua lỗ, tin nhầm người, vay lãi ngoài; chọn ý có diễn biến tâm lý thật nhất rồi viết luôn; ghi 2 ý còn lại ở cuối để tôi dùng tập sau)') : CHE === 'sankhau' || CHE === 'doi' ? '(hãy tự chọn một chủ đề thực tế về thuê xe, tour du lịch, teambuilding, sự kiện, truyền thông hoặc vé máy bay, rồi viết luôn)' : '(hãy hỏi tôi 3 câu để lấy chuyện thật trước khi viết)')}`}
 
 CÔNG THỨC: 30% HÀI HƯỚC, 30% KIẾN THỨC THỰC TẾ, 40% TÌNH NGƯỜI
 - 30% đầu, HÀI: 3 giây đầu là một câu nói buồn cười hoặc một hiểu lầm, do nhân vật nói ra. Không chào hỏi, không giới thiệu.
@@ -414,7 +414,7 @@ CÔNG THỨC: 30% HÀI HƯỚC, 30% KIẾN THỨC THỰC TẾ, 40% TÌNH NGƯỜ
 SỰ THẬT:
 - Có tiền, luật, visa, mức phạt thì PHẢI tìm trên mạng, ưu tiên trang chính phủ, và ghi ở dòng NGUỒN: cuối kịch bản. Không tìm được thì bỏ con số, không đoán.
 - Sau khối kịch bản, liệt kê đường dẫn nguồn để tôi bấm vào kiểm tra.
-- Không tô hồng du học, không hứa thu nhập, không nêu tên trung tâm nào để chê. Chuyện thật thì ghi "chuyện thật" ở dòng NGUỒN:, chuyện nghĩ ra thì không ghi.
+- Không bịa giá, không hứa suông, không nêu xấu tên đơn vị khác. Chuyện thật thì ghi "chuyện thật" ở dòng NGUỒN:, chuyện nghĩ ra thì không ghi.
 - Trong câu KỂ và lời thoại, số viết bằng chữ cho dễ đọc (hai trăm nghìn). Trong khung và THẺ thì viết bằng số (200.000).
 
 LỖI HAY GẶP, PHẢI TRÁNH:
@@ -560,7 +560,7 @@ const CT_SK = `CÔNG THỨC SÂN KHẤU ẨN DỤ:
 
 SỰ THẬT:
 - Có luật, tiền, giờ làm thêm được phép, mức phạt thì PHẢI tra trên trang chính phủ và ghi ở dòng NGUỒN: cuối kịch bản, rồi liệt kê đường dẫn sau khối kịch bản. Không chắc thì bỏ con số, không đoán.
-- Không tô hồng du học, không hứa thu nhập, không nêu tên trung tâm nào.
+- Không bịa giá, không hứa suông, không nêu xấu tên đơn vị khác.
 - Trong câu KỂ và lời thoại, số viết bằng chữ cho dễ đọc.
 
 LỖI HAY GẶP, PHẢI TRÁNH:
@@ -594,7 +594,7 @@ const CT_HD = `CÔNG THỨC HAI CUỘC ĐỜI:
 SỰ THẬT:
 - Số tiền là VND nguyên. Số liệu giả định thì nói rõ trong lời kể và ghi dòng NGUỒN: Tình huống và số liệu giả định, đơn vị VND.
 - Dùng con số thật (học phí, lương tối thiểu, giờ làm thêm được phép) thì PHẢI tra trên trang chính phủ, ghi đường dẫn sau khối kịch bản. Không chắc thì dùng số giả định, không đoán.
-- Không hứa thu nhập, không tô hồng du học hay đi làm, không nêu tên trung tâm nào.
+- Không bịa giá, không hứa suông, không nêu xấu tên đơn vị khác.
 - Trong câu KỂ và lời thoại, số viết bằng chữ cho dễ đọc. Trong các dòng lệnh tiền thì viết bằng số.
 
 ĐỊNH DẠNG BẮT BUỘC (không dùng dấu sao, không đánh số cảnh):
