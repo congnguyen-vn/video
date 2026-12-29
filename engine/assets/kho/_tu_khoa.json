@@ -2095,5 +2095,49 @@
    "phú dũng"
   ],
   "lo": "phudung"
+ },
+ "pd_xe_du_lich_35_cho": {
+  "ten": "Xe du lịch 35 chỗ đón đoàn",
+  "tu_khoa": [
+   "xe 35 chỗ",
+   "xe đoàn",
+   "đón khách",
+   "thuê xe",
+   "phú dũng"
+  ],
+  "lo": "phudung"
+ },
+ "pd_xe_du_lich_45_cho": {
+  "ten": "Xe du lịch 45 chỗ rộng rãi",
+  "tu_khoa": [
+   "xe 45 chỗ",
+   "xe lớn",
+   "du lịch đoàn",
+   "thuê xe",
+   "phú dũng"
+  ],
+  "lo": "phudung"
+ },
+ "pd_limousine_vip": {
+  "ten": "Limousine VIP tiện nghi",
+  "tu_khoa": [
+   "limousine",
+   "vip",
+   "ghế cao cấp",
+   "thuê xe",
+   "phú dũng"
+  ],
+  "lo": "phudung"
+ },
+ "pd_tai_xe_chuyen_nghiep": {
+  "ten": "Tài xế chuyên nghiệp hỗ trợ khách",
+  "tu_khoa": [
+   "tài xế",
+   "hành lý",
+   "phục vụ",
+   "an toàn",
+   "phú dũng"
+  ],
+  "lo": "phudung"
  }
 }
