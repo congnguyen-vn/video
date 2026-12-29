@@ -2374,5 +2374,44 @@
       "sự kiện",
       "phú dũng"
     ]
+  },
+  "pd_cat_bang_khai_truong": {
+    "mo_ta": "Nghi thức cắt băng khai trương",
+    "tu_khoa": [
+      "cắt băng",
+      "khai trương",
+      "nghi thức",
+      "sự kiện",
+      "phú dũng"
+    ]
+  },
+  "pd_don_tiep_khach_su_kien": {
+    "mo_ta": "Nhân viên đón tiếp khách mời",
+    "tu_khoa": [
+      "lễ tân",
+      "đón khách",
+      "sự kiện",
+      "phú dũng"
+    ]
+  },
+  "pd_quay_phim_su_kien": {
+    "mo_ta": "Quay phim sự kiện bằng máy quay",
+    "tu_khoa": [
+      "quay phim",
+      "máy quay",
+      "sự kiện",
+      "truyền thông",
+      "phú dũng"
+    ]
+  },
+  "pd_chup_anh_doan_du_lich": {
+    "mo_ta": "Nhiếp ảnh gia chụp ảnh đoàn",
+    "tu_khoa": [
+      "chụp ảnh",
+      "đoàn du lịch",
+      "nhiếp ảnh",
+      "truyền thông",
+      "phú dũng"
+    ]
   }
 }
