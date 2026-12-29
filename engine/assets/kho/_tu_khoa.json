@@ -2219,5 +2219,43 @@
       "tour",
       "phú dũng"
     ]
+  },
+  "pd_tour_doanh_nghiep": {
+    "mo_ta": "Đoàn công ty du lịch cùng nhau",
+    "tu_khoa": [
+      "tour doanh nghiệp",
+      "công ty",
+      "đoàn",
+      "tour",
+      "phú dũng"
+    ]
+  },
+  "pd_tour_nhom_ban": {
+    "mo_ta": "Nhóm bạn khám phá điểm đến",
+    "tu_khoa": [
+      "nhóm bạn",
+      "khám phá",
+      "du lịch",
+      "tour",
+      "phú dũng"
+    ]
+  },
+  "pd_teambuilding_keo_co": {
+    "mo_ta": "Đội nhóm chơi kéo co",
+    "tu_khoa": [
+      "teambuilding",
+      "kéo co",
+      "đồng đội",
+      "phú dũng"
+    ]
+  },
+  "pd_teambuilding_bai_bien": {
+    "mo_ta": "Trò chơi tập thể trên bãi biển",
+    "tu_khoa": [
+      "trò chơi biển",
+      "teambuilding",
+      "vui chơi",
+      "phú dũng"
+    ]
   }
 }
