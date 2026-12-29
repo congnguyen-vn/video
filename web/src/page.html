@@ -98,6 +98,7 @@
   @media (min-width:1280px) { #tab-lam:not(.hide) { display:grid; grid-template-columns:minmax(330px,1.05fr) minmax(360px,1.25fr) minmax(300px,.9fr); gap:16px; align-items:start; } #tab-lam > .card { margin:0; padding:18px; }
     #script { height:max(320px,calc(100vh - 330px)); } #tab-lam > .card:last-child { position:sticky; top:76px; max-height:calc(100vh - 92px); overflow:auto; } #go { width:100%; min-height:52px; } #tab-lam > .card:first-child textarea { min-height:84px; height:84px; } }
   @keyframes s { to { transform: rotate(360deg); } }
+.posts .chip{white-space:nowrap;padding:8px 12px}
 </style>
 </head>
 <body>
@@ -522,7 +523,7 @@ ${facts || '(chưa có — bám sát thông tin chính thức tại https://xedu
 SAU PHẦN KIỂM TRA, vẫn trong khối mã, viết thêm:
 CÒN THIẾU: các mục cần Sếp xác nhận thêm (giá cụ thể, ngày áp dụng ưu đãi, điều kiện hủy...).
 BÀI ĐĂNG FACEBOOK: 5 đến 7 dòng, mở bằng góc kể ở Bước 2, chốt CTA nhắn Du Lịch Phú Dũng / Hotline 097.789.6755 – 0914.479.692.
-BÀI ĐĂNG TIKTOK: 1 câu kèm 5 hashtag (có #XeDuLichPhuDung).`;
+BÀI ĐĂNG TIKTOK: 1 câu kèm 5–6 hashtag (bắt buộc có #xuhuong #trending, kèm tag hợp nội dung như #dulich #XeDuLichPhuDung #ThueXeDuLich #Teambuilding #ToChucSuKien #VeMayBay).`;
 }
 async function copySuaTruong() {
   const bai = $('script').value.trim(), h = HE[$('he').value], cells = Math.max(5, Math.round((lenSeconds() - 4) / 5.6));
@@ -928,14 +929,14 @@ async function saveVideo(id, btn, bia) {
 // ---------------- bài đăng TikTok / Facebook / YouTube ----------------
 function hashtags(text) {
   const t = khongDau(text);
-  const tags = ['#duhochaiduong'];
-  if (/dai loan|taiwan/.test(t)) tags.push('#duhocdailoan', '#taiwan');
-  if (/xe |limousine|thue xe/.test(t)) tags.push('#XeDuLichPhuDung', '#ThueXeDuLich');
-  if (/hoc bong/.test(t)) tags.push('#hocbong');
-  if (/visa/.test(t)) tags.push('#visa');
-  if (/tour|team|su kien|ve may bay/.test(t)) tags.push('#DuLichPhuDung', '#ToChucSuKien');
-  if (/lam them|vua hoc vua lam/.test(t)) tags.push('#vuahocvualam');
-  tags.push('#duhoc');
+  const tags = ['#xuhuong', '#trending', '#dulich'];
+  if (/xe |limousine|thue xe|16 cho|29 cho|35 cho|45 cho/.test(t)) tags.push('#XeDuLichPhuDung', '#ThueXeDuLich');
+  if (/tour/.test(t)) tags.push('#TourDuLich');
+  if (/team/.test(t)) tags.push('#Teambuilding');
+  if (/su kien|gala|hoi nghi/.test(t)) tags.push('#ToChucSuKien');
+  if (/truyen thong|quay dung|video/.test(t)) tags.push('#TruyenThong');
+  if (/ve may bay|hang khong|bay/.test(t)) tags.push('#VeMayBay');
+  if (!tags.includes('#XeDuLichPhuDung')) tags.push('#DuLichPhuDung');
   return [...new Set(tags)];
 }
 function makePosts(scriptText) {
