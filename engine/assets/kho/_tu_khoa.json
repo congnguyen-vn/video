@@ -2179,5 +2179,45 @@
       "tour",
       "phú dũng"
     ]
+  },
+  "pd_tour_nghi_duong_khach_san": {
+    "mo_ta": "Khách nghỉ dưỡng tại khách sạn",
+    "tu_khoa": [
+      "nghỉ dưỡng",
+      "khách sạn",
+      "kỳ nghỉ",
+      "tour",
+      "phú dũng"
+    ]
+  },
+  "pd_tour_am_thuc_dia_phuong": {
+    "mo_ta": "Du khách thưởng thức món địa phương",
+    "tu_khoa": [
+      "ẩm thực",
+      "đặc sản",
+      "trải nghiệm",
+      "tour",
+      "phú dũng"
+    ]
+  },
+  "pd_huong_dan_vien_tour": {
+    "mo_ta": "Hướng dẫn viên dẫn đoàn tham quan",
+    "tu_khoa": [
+      "hướng dẫn viên",
+      "đoàn tour",
+      "tham quan",
+      "tour",
+      "phú dũng"
+    ]
+  },
+  "pd_lich_trinh_tour_tron_ngay": {
+    "mo_ta": "Hành trình tour qua nhiều điểm đến",
+    "tu_khoa": [
+      "lịch trình",
+      "điểm đến",
+      "tour trọn gói",
+      "tour",
+      "phú dũng"
+    ]
   }
 }
