@@ -2257,5 +2257,44 @@
       "vui chơi",
       "phú dũng"
     ]
+  },
+  "pd_teambuilding_san_co": {
+    "mo_ta": "Đội nhóm hoạt động trên sân cỏ",
+    "tu_khoa": [
+      "sân cỏ",
+      "trò chơi đội nhóm",
+      "vận động",
+      "teambuilding",
+      "phú dũng"
+    ]
+  },
+  "pd_mc_hoat_nao_teambuilding": {
+    "mo_ta": "MC hoạt náo dẫn trò chơi",
+    "tu_khoa": [
+      "MC",
+      "hoạt náo",
+      "trò chơi",
+      "teambuilding",
+      "phú dũng"
+    ]
+  },
+  "pd_dong_phuc_doan_teambuilding": {
+    "mo_ta": "Đoàn mặc áo đồng phục vui vẻ",
+    "tu_khoa": [
+      "đồng phục",
+      "đoàn",
+      "teambuilding",
+      "phú dũng"
+    ]
+  },
+  "pd_gala_dinner_doanh_nghiep": {
+    "mo_ta": "Đoàn công ty dự tiệc gala",
+    "tu_khoa": [
+      "gala dinner",
+      "doanh nghiệp",
+      "tiệc",
+      "teambuilding",
+      "phú dũng"
+    ]
   }
 }
