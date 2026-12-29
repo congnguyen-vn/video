@@ -2335,5 +2335,44 @@
       "sự kiện",
       "phú dũng"
     ]
+  },
+  "pd_tiec_tat_nien_cong_ty": {
+    "mo_ta": "Tiệc tất niên công ty",
+    "tu_khoa": [
+      "tất niên",
+      "công ty",
+      "liên hoan",
+      "sự kiện",
+      "phú dũng"
+    ]
+  },
+  "pd_san_khau_su_kien": {
+    "mo_ta": "Sân khấu sự kiện hoàn chỉnh",
+    "tu_khoa": [
+      "sân khấu",
+      "sự kiện",
+      "biểu diễn",
+      "phú dũng"
+    ]
+  },
+  "pd_am_thanh_anh_sang": {
+    "mo_ta": "Hệ thống âm thanh ánh sáng sân khấu",
+    "tu_khoa": [
+      "âm thanh",
+      "ánh sáng",
+      "thiết bị",
+      "sự kiện",
+      "phú dũng"
+    ]
+  },
+  "pd_backdrop_su_kien": {
+    "mo_ta": "Backdrop trang trí sự kiện trống",
+    "tu_khoa": [
+      "backdrop",
+      "trang trí",
+      "sân khấu",
+      "sự kiện",
+      "phú dũng"
+    ]
   }
 }
