@@ -2413,5 +2413,44 @@
       "truyền thông",
       "phú dũng"
     ]
+  },
+  "pd_flycam_toan_canh": {
+    "mo_ta": "Flycam ghi hình toàn cảnh điểm đến",
+    "tu_khoa": [
+      "flycam",
+      "góc nhìn trên cao",
+      "cảnh đẹp",
+      "truyền thông",
+      "phú dũng"
+    ]
+  },
+  "pd_livestream_chuong_trinh": {
+    "mo_ta": "Livestream chương trình trực tiếp",
+    "tu_khoa": [
+      "livestream",
+      "phát trực tiếp",
+      "máy quay",
+      "truyền thông",
+      "phú dũng"
+    ]
+  },
+  "pd_dung_video_hau_ky": {
+    "mo_ta": "Biên tập viên dựng video",
+    "tu_khoa": [
+      "hậu kỳ",
+      "dựng video",
+      "sáng tạo",
+      "truyền thông",
+      "phú dũng"
+    ]
+  },
+  "pd_noi_dung_mang_xa_hoi": {
+    "mo_ta": "Sáng tạo nội dung truyền thông số",
+    "tu_khoa": [
+      "mạng xã hội",
+      "nội dung số",
+      "truyền thông",
+      "phú dũng"
+    ]
   }
 }
