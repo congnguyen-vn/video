@@ -2531,5 +2531,25 @@
       "vé máy bay",
       "phú dũng"
     ]
+  },
+  "pd_tu_van_hanh_trinh_bay": {
+    "mo_ta": "Nhân viên tư vấn hành trình bay",
+    "tu_khoa": [
+      "tư vấn vé",
+      "hành trình",
+      "chuyến bay",
+      "vé máy bay",
+      "phú dũng"
+    ]
+  },
+  "pd_ho_tro_hanh_khach_san_bay": {
+    "mo_ta": "Nhân viên hỗ trợ hành khách sân bay",
+    "tu_khoa": [
+      "hỗ trợ",
+      "hành khách",
+      "sân bay",
+      "vé máy bay",
+      "phú dũng"
+    ]
   }
 }
