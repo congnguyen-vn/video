@@ -2491,5 +2491,45 @@
       "vé máy bay",
       "phú dũng"
     ]
+  },
+  "pd_tu_van_doi_ve_may_bay": {
+    "mo_ta": "Tư vấn đổi vé máy bay",
+    "tu_khoa": [
+      "đổi vé",
+      "tư vấn",
+      "hành khách",
+      "vé máy bay",
+      "phú dũng"
+    ]
+  },
+  "pd_checkin_san_bay": {
+    "mo_ta": "Hành khách làm thủ tục check-in",
+    "tu_khoa": [
+      "check-in",
+      "sân bay",
+      "hành khách",
+      "vé máy bay",
+      "phú dũng"
+    ]
+  },
+  "pd_hanh_ly_ky_gui": {
+    "mo_ta": "Hành khách gửi vali ký gửi",
+    "tu_khoa": [
+      "hành lý ký gửi",
+      "vali",
+      "sân bay",
+      "vé máy bay",
+      "phú dũng"
+    ]
+  },
+  "pd_ve_may_bay_doan": {
+    "mo_ta": "Đoàn khách chuẩn bị vé máy bay",
+    "tu_khoa": [
+      "vé đoàn",
+      "nhóm khách",
+      "chuyến bay",
+      "vé máy bay",
+      "phú dũng"
+    ]
   }
 }
