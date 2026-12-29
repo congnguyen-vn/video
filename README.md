@@ -1,4 +1,6 @@
-# Xưởng video: dán kịch bản, ra video
+# Xưởng video — Cty Cổ Phần Truyền Thông Và Sự Kiện Du Lịch Phú Dũng
+
+> Bản tùy biến cho **Du Lịch Phú Dũng** (`https://xedulich.phudung.workers.dev/`, Hotline/Zalo: `097.789.6755 · 0914.479.692`, Email: `phudung.ltd@gmail.com`, Địa chỉ: `P304 Tòa N5D Hoàng Đạo Thúy, Thanh Xuân, Hà Nội`). Dịch vụ: cho thuê xe 4–45 chỗ, tour du lịch, teambuilding, tổ chức sự kiện, truyền thông, bán vé máy bay.
 
 Phần mềm chạy trên trình duyệt, biến **một kịch bản chữ** thành **video hoàn chỉnh**: có hình, nhân vật diễn, giọng đọc tiếng Việt, phụ đề, nhạc nền và ảnh bìa. Dùng được trên điện thoại và máy tính.
 

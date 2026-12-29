@@ -28,7 +28,7 @@ SCX, SCY = 540, 830                       # tâm vùng nội dung trên màn hì
 SUB_Y = 1440
 VIEW0, VIEW1 = 300, 1372                   # phần bảng không bị dải tên phim và phụ đề che
 PER_CHAPTER = 8                           # tối đa số ô nội dung trên một bảng
-DEFAULT_PHONE = 'Hotline/Zalo: 0912 434 666'
+DEFAULT_PHONE = 'Hotline/Zalo: 097.789.6755 · 0914.479.692'
 GAP = 0.32                                # nghỉ giữa các ô
 OVERVIEW = 1.15                           # lùi máy xem toàn cảnh cuối chương (ngắn + có tiếng vút để không bị hẫng)
 LEAD = 0.25
@@ -746,7 +746,7 @@ def top_band():
     im = Image.fromarray(band)
     logo = Image.open(A + 'logo.png').convert('RGBA'); logo.thumbnail((240, 122))
     im.alpha_composite(logo, (64, 140))
-    d = ImageDraw.Draw(im); f = F(34, 'Bold'); t = 'CHUYỆN DU HỌC'; tw = d.textlength(t, font=f)
+    d = ImageDraw.Draw(im); f = F(34, 'Bold'); t = 'DU LỊCH PHÚ DŨNG'; tw = d.textlength(t, font=f)
     d.rounded_rectangle((W - 170 - tw - 60, 164, W - 170, 226), radius=31, fill=BLUE)
     d.text((W - 170 - tw - 30, 172), t, font=f, fill='white')
     return np.asarray(im).copy()
@@ -939,7 +939,7 @@ def make_cover(b, title, outpath):
     d = ImageDraw.Draw(im)
     # nhãn chủ đề
     t = KB.khong_dau(title + ' ' + b['say'])
-    tag = 'DU HỌC ĐÀI LOAN' if 'dai loan' in t else ('DU HỌC HÀN QUỐC' if ('han quoc' in t or 'topik' in t) else 'CHUYỆN DU HỌC')
+    tag = 'THUÊ XE DU LỊCH' if ('xe ' in t or 'limousine' in t) else ('TOUR & TEAMBUILDING' if ('tour' in t or 'team' in t) else ('SỰ KIỆN & TRUYỀN THÔNG' if ('su kien' in t or 'truyen thong' in t) else ('VÉ MÁY BAY' if 've may bay' in t else 'DU LỊCH PHÚ DŨNG')))
     if b.get('image', '').startswith('truong/') or re.search(r'\btap \d+', t):
         tag = 'MỖI NGÀY MỘT TRƯỜNG'
     f = F(46, 'ExtraBold'); tw = d.textlength(tag, font=f)
@@ -1057,8 +1057,8 @@ def make(job, outdir):
     if not blocks:
         raise RuntimeError('Kịch bản trống.')
     if not any(b['cta'] for b in blocks):
-        blocks.append({'big': 'Inbox Du Học Hải Dương', 'small': '', 'num': None, 'img': 'logo', 'cta': True,
-                       'say': 'Cần tư vấn, inbox Du Học Hải Dương nhé.'})
+        blocks.append({'big': 'Inbox Du Lịch Phú Dũng', 'small': '', 'num': None, 'img': 'logo', 'cta': True,
+                       'say': 'Cần tư vấn thuê xe, tour, teambuilding, sự kiện, truyền thông hoặc vé máy bay, liên hệ Du Lịch Phú Dũng nhé.'})
     cta = [b for b in blocks if b['cta']][-1]
     blocks = [b for b in blocks if not b['cta']] + [cta]           # ô kết luôn ở cuối
     used = []
@@ -1080,9 +1080,9 @@ def make(job, outdir):
     phone = (job['phone'] if 'phone' in job else DEFAULT_PHONE).strip()
     want_cta = job.get('cta', True)
     last = blocks[-1]
-    if want_cta or phone:                                          # ô kết luôn: Inbox Du Học Hải Dương + hotline
+    if want_cta or phone:                                          # ô kết luôn: Inbox Du Lịch Phú Dũng + hotline
         if not re.match(r'(?i)\s*(bình luận|comment)\s+\S', last['big']):    # "Bình luận SÙNG HỮU": giữ từ khóa trên bảng
-            last['big'] = 'Inbox Du Học Hải Dương'
+            last['big'] = 'Inbox Du Lịch Phú Dũng'
         last['small'] = phone or last['small']
     if want_cta:                                                   # tự thêm lời nhắc thả tim / lưu / theo dõi nếu chưa có
         low = last['say'].lower()
