@@ -49,9 +49,16 @@ def lam(job, out, gd=None, che='ca'):
             if c.poll() is not None: chay.remove(c); assert c.returncode == 0, 'Lỗi khi dựng hình'; D.log(f'  còn {len(viec) + len(chay)} khúc ({time.time() - t0:.0f}s)')
     ten = re.sub(r'[^a-z0-9]+', '_', unicodedata.normalize('NFD', kb['ten'].lower().replace('đ', 'd')).encode('ascii', 'ignore').decode()).strip('_')[:50] or 'phim'; tep = {}
     aac = f'{tam}/tieng.m4a'; subprocess.run([FF, '-v', 'error', '-y', '-i', w, '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '44100', '-c:a', 'aac', '-b:a', '160k', aac], check=True)
+    logo_wm = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'engine', 'assets', 'logo.png')
     for n in ban:
         ds = sorted(f for f in os.listdir(tam) if f.startswith(n + '_') and f.endswith('.mp4') and not f.endswith('.t.mp4')); open(f'{tam}/{n}.txt', 'w').write(''.join(f"file '{f}'\n" for f in ds)); tep[n] = ten + ('_ngang_16x9' if n == 'ngang' else '') + '.mp4'
-        subprocess.run([FF, '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{tam}/{n}.txt', '-i', aac, '-map', '0:v', '-map', '1:a', '-c', 'copy', '-shortest', '-movflags', '+faststart', f'{out}/{tep[n]}'], check=True)
+        cmd = [FF, '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{tam}/{n}.txt', '-i', aac]
+        if os.path.exists(logo_wm):
+            cmd += ['-i', logo_wm, '-filter_complex', '[2:v]scale=110:-1[lg];[0:v][lg]overlay=28:28:format=auto[v]', '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p', '-c:a', 'copy']
+        else:
+            cmd += ['-map', '0:v', '-map', '1:a', '-c', 'copy']
+        cmd += ['-shortest', '-movflags', '+faststart', f'{out}/{tep[n]}']
+        subprocess.run(cmd, check=True)
     return {'ok': True, 'loai': 'kich_tinh', 'kieu': kb['kieu'], 'title': kb['ten'], 'seconds': round(tl['T'], 1), 'file': tep.get('doc') or tep.get('ngang'), 'file_ngang': tep.get('ngang', ''), 'co_doc': 'doc' in tep, 'canh_bao': kb['bao'], 'bai': kb['bai'][:3000], 'doc_chua_ro': [k['cau'] for k in kt if k['diem'] < .8][:20], 'cau_mat_tieng': [k['cau'] for k in kt if k.get('mat_tieng')][:20], 'chua_kiem_giong': any(k.get('chua_kiem') for k in kt), 'phut_dung': round((time.time() - t0) / 60, 1), 'script': job['script']}
 if __name__ == '__main__':
     if sys.argv[1] == '--phan': phan(sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5])); sys.exit()

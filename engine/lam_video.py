@@ -1187,10 +1187,15 @@ def make(job, outdir):
     HAND, HAND_C = load_hand('hand'), load_hand('hand_to')
     out_mp4 = os.path.join(outdir, 'video.mp4')
     n = int(total * FPS)
-    ff = subprocess.Popen([FF, '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
-                           '-i', '-', '-i', voice_wav, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20',
-                           '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
-                           '-shortest', '-movflags', '+faststart', out_mp4], stdin=subprocess.PIPE)
+    logo_wm = os.path.join(A, 'logo.png')
+    ff_cmd = [FF, '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
+              '-i', '-', '-i', voice_wav]
+    if os.path.exists(logo_wm):
+        ff_cmd += ['-i', logo_wm, '-filter_complex', '[2:v]scale=110:-1[lg];[0:v][lg]overlay=28:28:format=auto[v]', '-map', '[v]', '-map', '1:a']
+    ff_cmd += ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20',
+               '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
+               '-shortest', '-movflags', '+faststart', out_mp4]
+    ff = subprocess.Popen(ff_cmd, stdin=subprocess.PIPE)
     only = job.get('_frames')
     cover = None
     for fi in ([x if x >= 0 else n + x for x in only] if only else range(n)):
