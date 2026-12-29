@@ -2296,5 +2296,44 @@
       "teambuilding",
       "phú dũng"
     ]
+  },
+  "pd_vong_tron_doan_ket": {
+    "mo_ta": "Cả đội tạo vòng tròn đồng lòng",
+    "tu_khoa": [
+      "đoàn kết",
+      "đội nhóm",
+      "kết nối",
+      "teambuilding",
+      "phú dũng"
+    ]
+  },
+  "pd_thu_thach_dong_doi": {
+    "mo_ta": "Đồng đội cùng vượt thử thách",
+    "tu_khoa": [
+      "thử thách",
+      "phối hợp",
+      "đồng đội",
+      "teambuilding",
+      "phú dũng"
+    ]
+  },
+  "pd_khai_truong_cua_hang": {
+    "mo_ta": "Lễ khai trương cửa hàng",
+    "tu_khoa": [
+      "khai trương",
+      "sự kiện",
+      "chúc mừng",
+      "phú dũng"
+    ]
+  },
+  "pd_hoi_nghi_doanh_nghiep": {
+    "mo_ta": "Hội nghị doanh nghiệp trang trọng",
+    "tu_khoa": [
+      "hội nghị",
+      "doanh nghiệp",
+      "khách mời",
+      "sự kiện",
+      "phú dũng"
+    ]
   }
 }
