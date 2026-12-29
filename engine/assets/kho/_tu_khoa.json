@@ -3601,5 +3601,41 @@
    "gội đầu"
   ],
   "may_ve": 1
+ },
+ "pd_tour_du_lich_tron_goi": {
+  "ten": "Đoàn khách du lịch cùng hướng dẫn viên Phú Dũng",
+  "tu_khoa": [
+   "tour",
+   "du lịch",
+   "đoàn khách",
+   "hướng dẫn viên",
+   "vali",
+   "phú dũng"
+  ],
+  "lo": "phudung"
+ },
+ "pd_to_chuc_su_kien_gala": {
+  "ten": "Sân khấu tổ chức sự kiện và gala dinner",
+  "tu_khoa": [
+   "sự kiện",
+   "gala dinner",
+   "hội nghị",
+   "sân khấu",
+   "mc",
+   "phú dũng"
+  ],
+  "lo": "phudung"
+ },
+ "pd_truyen_thong_quay_dung": {
+  "ten": "Đội ngũ truyền thông quay dựng video sự kiện",
+  "tu_khoa": [
+   "truyền thông",
+   "quay dựng",
+   "video",
+   "máy ảnh",
+   "gimbal",
+   "phú dũng"
+  ],
+  "lo": "phudung"
  }
 }
