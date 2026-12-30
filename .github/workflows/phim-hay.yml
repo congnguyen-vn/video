@@ -37,7 +37,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: phim_hay
+          sparse-checkout: |
+            phim_hay
+            engine
       - uses: actions/checkout@v4
         with:
           repository: kenhgt247/Phim-hay
@@ -95,6 +97,8 @@ jobs:
             mv out/video.mp4 "out/$FILE"; ASSETS="$ASSETS out/$FILE"
             NGANG=$(python3 -c "import json;print(json.load(open('out/info.json')).get('file_ngang') or '')")
             if [ -n "$NGANG" ] && [ -f out/video_ngang.mp4 ]; then mv out/video_ngang.mp4 "out/$NGANG"; ASSETS="$ASSETS out/$NGANG"; fi
+            ~/venv/bin/python engine/phim_hay_cover.py "out/$FILE" out/bia_doc.jpg vertical
+            if [ -f out/bia_doc.jpg ]; then ASSETS="$ASSETS out/bia_doc.jpg"; fi
           fi
           gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
           gh release create "$TAG" $ASSETS --title "$TAG" --notes-file out/info.json --prerelease

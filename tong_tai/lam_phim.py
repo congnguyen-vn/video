@@ -4,8 +4,12 @@ python tong_tai/lam_phim.py kich_ban.txt out loi  chỉ ghi lời thoại ra ton
 python tong_tai/lam_phim.py kich_ban.txt out [xem|ca|doc|ngang]   dùng giọng đã có trong tong_tai/giong_<tên>"""
 import base64, io, json, os, re, subprocess, sys, time, unicodedata
 import numpy as np
-O = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(O, '..', 'ke_chuyen'))
+O = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(O)
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, 'ke_chuyen'))
 import dung_phim as D
+from engine.brand_cover import apply_brand_cover
 from playwright.sync_api import sync_playwright
 FF = D.FF; FPS = 30
 def mo(p, script):
@@ -39,7 +43,13 @@ def lam(job, out, gd=None, che='ca'):
         D.log(f'Giọng xong sau {time.time() - t0:.0f}s'); dai = [round(len(x) / D.SR, 3) for x in giong]; tl = pg.evaluate('d=>dung(kb,d)', dai)
         w, env = D.tron_tieng(tl, giong, job.get('nhac') or kb['nhac'], float(job.get('nhac_vol', 50)), tam); json.dump({'script': job['script'], 'dai': dai, 'env': env}, open(f'{tam}/du_lieu.json', 'w', encoding='utf-8'), ensure_ascii=False)
         ban = [n for n in ('doc', 'ngang') if che in ('ca', n)]; pg.evaluate('async()=>{await nap(kb)}')
-        for n in ban: pg.evaluate('n=>{C.width=n?1920:1080;C.height=n?1080:1920}', int(n == 'ngang')); open(f'{out}/bia_{n}.jpg', 'wb').write(anh(pg, "n=>{bia(n);return C.toDataURL('image/jpeg',.92)}", int(n == 'ngang')))
+        for n in ban:
+            ngang = n == 'ngang'
+            pg.evaluate('n=>{C.width=n?1920:1080;C.height=n?1080:1920}', int(ngang))
+            bia = f'{out}/bia_{n}.jpg'
+            with open(bia, 'wb') as f:
+                f.write(anh(pg, "n=>{bia(n);return C.toDataURL('image/jpeg',.92)}", int(ngang)))
+            apply_brand_cover(bia, position='top_left', orientation='horizontal' if ngang else 'vertical')
         br.close(); assert not loi, loi
     N = int(tl['T'] * FPS); may = max(2, os.cpu_count() or 2); khuc = max(300, -(-N // (may * 2))); viec = [(n, a, min(N, a + khuc)) for n in ban for a in range(0, N, khuc)]; chay = []
     while viec or chay:

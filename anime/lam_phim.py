@@ -7,6 +7,7 @@ FAKE_TTS=1: thử nhanh không cần giọng."""
 import base64, glob, json, os, re, subprocess, sys, threading, time, traceback, unicodedata
 import numpy as np
 O = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(O, '..', 'ke_chuyen'))
+sys.path.insert(1, os.path.dirname(O))
 from playwright.sync_api import sync_playwright
 FF = os.environ.get('FFMPEG', 'ffmpeg'); FPS = 24; KHUC = float(os.environ.get('GIAY_KHUC', '6'))
 log = lambda *a: print(*a, flush=True)
@@ -23,6 +24,8 @@ def tuy(job): return {'kieu': job.get('che', ''), 'giongKe': job.get('giong_ke')
 def nhanh(x, k, sr): return np.frombuffer(subprocess.run([FF, '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-af', f'atempo={k}', '-f', 'f32le', '-'], input=x.astype(np.float32).tobytes(), capture_output=True).stdout, np.float32).copy()
 def giong(job, tam):
     import dung_phim as D
+    from engine.brand_cover import apply_brand_cover
+
     t0 = time.time(); os.makedirs(tam, exist_ok=True)
     with sync_playwright() as p:
         b, pg, loi = mo(p); kb = pg.evaluate(DOC, [job['script'], tuy(job)]); log('Phim:', kb['ten'], len(kb['loi']), 'câu. Lưu ý:', kb['bao'], loi)
@@ -35,7 +38,11 @@ def giong(job, tam):
         N = int(round(tl['T'] * FPS)); n = max(1, min(20, -(-N // int(KHUC * FPS)))); moc = [N * i // n for i in range(n + 1)]
         json.dump({'job': job, 'dai': dai, 'env': env, 'moc': moc, 'T': tl['T'], 'kb': {k: kb[k] for k in ('ten', 'kieu', 'bao', 'bai')}, 't0': t0,
                    'doc_chua_ro': [k['cau'] for k in kt if k['diem'] < .8][:20], 'cau_mat_tieng': [k['cau'] for k in kt if k.get('mat_tieng')][:20], 'chua_kiem_giong': any(k.get('chua_kiem') for k in kt)}, open(f'{tam}/du_lieu.json', 'w', encoding='utf-8'), ensure_ascii=False)
-        json.dump(list(range(n)), open(f'{tam}/viec.json', 'w')); open(f'{tam}/bia_doc.jpg', 'wb').write(base64.b64decode(pg.evaluate("()=>biaKB().toDataURL('image/jpeg',.92)").split(',')[1])); b.close(); assert not loi, loi
+        json.dump(list(range(n)), open(f'{tam}/viec.json', 'w'))
+        with open(f'{tam}/bia_doc.jpg', 'wb') as cover:
+            cover.write(base64.b64decode(pg.evaluate("()=>biaKB().toDataURL('image/jpeg',.92)").split(',')[1]))
+        apply_brand_cover(f'{tam}/bia_doc.jpg', position="top_left", orientation="vertical")
+        b.close(); assert not loi, loi
     log(f"Tiếng xong sau {time.time() - t0:.0f}s, phim {tl['T']:.1f}s, chia {n} khúc"); return n
 def canh_treo():
     # trình duyệt đôi khi đứng im mãi: quá lâu không ra hình mới thì tự thoát để máy vẽ lại khúc này

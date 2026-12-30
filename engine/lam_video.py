@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import stroke
 import kichban as KB
+from brand_cover import apply_brand_cover
 
 A = os.path.join(HERE, 'assets') + '/'
 W, H, FPS = 1080, 1920, 30
@@ -932,7 +933,7 @@ class Chapter:
 
 
 # =========================================================== ảnh bìa cho TikTok / Reels / Shorts
-def make_cover(b, title, outpath):
+def _draw_cover(b, title, outpath):
     """Ảnh bìa 9:16. Lưới hồ sơ TikTok chỉ hiện phần giữa 3:4 (y 240..1680), nên chữ và hình đặt gọn trong đó;
     đáy phần đó tối dần để số lượt xem màu trắng đọc rõ."""
     im = Image.fromarray(paper(W, H, seed=7)).convert('RGBA')
@@ -960,14 +961,25 @@ def make_cover(b, title, outpath):
         if k > 0.2:
             pic = pic.resize((int(pic.width * k), int(pic.height * k)), Image.LANCZOS)
             im.alpha_composite(pic, ((W - pic.width) // 2, y + 10))
-    # đáy tối dần (chỗ TikTok in số lượt xem) + logo
+    # đáy tối dần (chỗ TikTok in số lượt xem)
     g = np.zeros((H, W, 4), np.uint8); g[:, :, :3] = (24, 34, 70)
     al = np.zeros(H, np.float32); al[1440:1700] = np.linspace(0, 0.78, 260); al[1700:] = 0.78
     g[:, :, 3] = (al[:, None] * 255).astype(np.uint8)
     im.alpha_composite(Image.fromarray(g))
-    logo = Image.open(A + 'logo.png').convert('RGBA'); logo.thumbnail((170, 150))
-    im.alpha_composite(logo, (W - logo.width - 60, 1500))
     im.convert('RGB').save(outpath, quality=92)
+
+
+def make_cover(b, title, outpath, fallback_frame=None):
+    try:
+        _draw_cover(b, title, outpath)
+    except Exception as e:
+        if fallback_frame is None:
+            raise
+        log('Cover drawing failed:', ascii(e))
+        Image.fromarray(fallback_frame).save(outpath, quality=88)
+        apply_brand_cover(outpath, position='bottom_right')
+    else:
+        apply_brand_cover(outpath, position='bottom_right')
     return outpath
 
 
@@ -1213,7 +1225,7 @@ def make(job, outdir):
             im, sh, tip = HAND if hand[0] != 'color' else HAND_C
             hx, hy = hand[1] - tip[0] + hand[3] * 16, hand[2] - tip[1] - hand[3] * 30
             over(fr, sh, int(hx + 22), int(hy + 30)); over(fr, im, int(hx), int(hy))
-        over(fr, TB, 0, 0); over(fr, BB, 0, 1360)
+        over(fr, BB, 0, 1360)
         s = sub_at(tm)
         if s:
             sb = subtitle_img(*s)
@@ -1222,22 +1234,18 @@ def make(job, outdir):
             draw_icons(fr, tm - t_icons)
         cv2.rectangle(fr, (80, 1600), (960, 1612), (230, 225, 215), -1)
         cv2.rectangle(fr, (80, 1600), (80 + max(12, int(880 * min(1, tm / total))), 1612), OR, -1)
+        if not only and cover is None and (tm >= 2.6 or fi == n - 1):
+            cover = fr.copy()
+        over(fr, TB, 0, 0)
         if only:
             Image.fromarray(fr).resize((540, 960)).save(os.path.join(outdir, f'thu_{fi:05d}.jpg'), quality=85)
             continue
         ff.stdin.write(fr.tobytes())
-        if cover is None and tm >= 2.6:
-            cover = fr.copy()
         if fi % 300 == 0:
             log(f'Khung {fi}/{n}')
     ff.stdin.close(); ff.wait()
     title = d.get('title') or blocks[0]['big']
-    try:
-        make_cover(blocks[0], title, os.path.join(outdir, 'bia.jpg'))
-    except Exception as e:                                         # bìa lỗi: dùng khung hình trong video
-        log('Không vẽ được bìa:', e)
-        if cover is not None:
-            Image.fromarray(cover).save(os.path.join(outdir, 'bia.jpg'), quality=88)
+    make_cover(blocks[0], title, os.path.join(outdir, 'bia.jpg'), fallback_frame=cover)
     kiem_tra = qa_check(job, blocks, chapters, timeline, out_mp4, total, sr, TAIL)
     slug = re.sub(r'[^a-z0-9]+', '-', KB.khong_dau(title)).strip('-')[:60] or 'video'
     info = {'ok': True, 'file': f'{slug}.mp4', 'title': title, 'source': d.get('source', ''),

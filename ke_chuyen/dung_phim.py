@@ -223,7 +223,10 @@ def dung(job, out):
             for u in pg.evaluate('([a,n,g])=>{const r=[];for(let i=a;i<n;i++)r.push(KH(i/%d,g));return r}' % FPS, [i, min(n, i + 10), ng]): f.stdin.write(base64.b64decode(u.split(',')[1]))
             if i % 600 == 0: log(f'  hình {"ngang" if ng else "dọc"} {i}/{n} ({time.time() - t0:.0f}s)')
           f.stdin.close(); assert f.wait() == 0, 'ffmpeg lỗi'
-        bia = pg.evaluate("o=>{const c=document.getElementById('c');c.width=o.ngang?1920:1080;c.height=o.ngang?1080:1920;KC.bia(c.getContext('2d'),tl,o);return c.toDataURL('image/jpeg',.92)}", {**(job.get('bia') or {}), 'ngang': 1 if khung == 'ngang' else 0}); open(os.path.join(out, 'bia.jpg'), 'wb').write(base64.b64decode(bia.split(',')[1])); b.close()
+        bia = pg.evaluate("o=>{const c=document.getElementById('c');c.width=o.ngang?1920:1080;c.height=o.ngang?1080:1920;KC.bia(c.getContext('2d'),tl,o);return c.toDataURL('image/jpeg',.92)}", {**(job.get('bia') or {}), 'ngang': 1 if khung == 'ngang' else 0}); bia_path = os.path.join(out, 'bia.jpg'); open(bia_path, 'wb').write(base64.b64decode(bia.split(',')[1])); b.close()
+        sys.path.insert(0, GOC)
+        from engine.brand_cover import apply_brand_cover
+        apply_brand_cover(bia_path, position='top_left', orientation='horizontal' if khung == 'ngang' else 'vertical')
         if loi_js: raise RuntimeError('Lỗi vẽ: ' + loi_js[0])
     aac = os.path.join(work, 'tieng.m4a'); subprocess.run([FF, '-v', 'error', '-y', '-i', tieng_f, '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '44100', '-c:a', 'aac', '-b:a', '160k', aac], check=True)
     logo_wm = os.path.join(GOC, 'engine', 'assets', 'logo.png')
